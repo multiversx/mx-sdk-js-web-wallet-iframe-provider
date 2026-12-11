@@ -20,11 +20,12 @@ jobs:
           registry-url: https://registry.npmjs.org/
           package-manager-cache: false
 
-      - name: Install pnpm
-        run: npm install -g pnpm@11
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile
 
       - name: Build and test
         run: pnpm test
